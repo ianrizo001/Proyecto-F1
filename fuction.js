@@ -86,3 +86,42 @@ function mostrarAlerta(icono, titulo, mensaje) {
         alert(titulo + "\n\n" + mensaje);
     }
 }
+
+(function () {
+    const lista = document.querySelector("#menuPrincipal .navbar-nav");
+    if (!lista || !window.fetch) {
+        return;
+    }
+
+    function agregarEnlace(texto, enlace) {
+        const item = document.createElement("li");
+        item.className = "nav-item";
+        const vinculo = document.createElement("a");
+        vinculo.className = "nav-link";
+        vinculo.href = enlace;
+        vinculo.textContent = texto;
+        item.appendChild(vinculo);
+        lista.appendChild(item);
+    }
+
+    fetch("api/sesion.php", {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" }
+    }).then(function (respuesta) {
+        if (!respuesta.ok) {
+            throw new Error("sin servidor");
+        }
+        return respuesta.json();
+    }).then(function (sesion) {
+        agregarEnlace("Publicaciones", "publicaciones.php");
+        if (sesion.autenticado) {
+            agregarEnlace("Panel", "panel/index.php");
+            if (sesion.rol === "admin") {
+                agregarEnlace("Usuarios", "panel/usuarios.php");
+            }
+            agregarEnlace("Salir (" + String(sesion.nombre).split(" ")[0] + ")", "logout.php");
+        } else {
+            agregarEnlace("Ingresar", "login.php");
+        }
+    }).catch(function () {});
+})();

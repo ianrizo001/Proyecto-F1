@@ -1,0 +1,220 @@
+.auth-contenedor {
+    max-width: 480px;
+    margin: 0 auto 2rem;
+}
+
+.filtros .form-label {
+    color: var(--gris);
+}
+
+[data-lista] {
+    transition: opacity 0.2s ease;
+}
+
+[data-lista].cargando {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.vacio {
+    border: 1px dashed var(--borde);
+    border-radius: var(--radio);
+    background-color: var(--fondo-secundario);
+    color: var(--gris);
+}
+
+.vacio p {
+    color: var(--gris);
+}
+
+.tabla-datos {
+    --bs-table-color: var(--blanco);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--borde);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.06);
+    --bs-table-hover-color: var(--blanco);
+    margin-bottom: 0;
+}
+
+.tabla-datos thead th {
+    color: var(--gris);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla-datos .celda-titulo {
+    min-width: 200px;
+    font-weight: 500;
+}
+
+.table-responsive {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background-color: var(--tarjeta);
+    padding: 0.5rem 1rem;
+}
+
+.miniatura {
+    width: 72px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.tarjeta-estadistica {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background-color: var(--tarjeta);
+    box-shadow: var(--sombra);
+}
+
+.tarjeta-estadistica i {
+    color: var(--rojo);
+    font-size: 1.6rem;
+}
+
+.tarjeta-estadistica .cifra {
+    color: var(--blanco);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.tarjeta-estadistica .cifra.texto-rol {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+}
+
+.tarjeta-estadistica .texto {
+    color: var(--gris);
+}
+
+.pagination .page-link {
+    border-color: var(--borde);
+    background-color: var(--tarjeta);
+    color: var(--blanco);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--tarjeta-hover);
+    color: var(--blanco);
+}
+
+.pagination .page-item.active .page-link {
+    border-color: var(--rojo);
+    background-color: var(--rojo);
+    color: #ffffff;
+}
+
+.pagination .page-item.disabled .page-link {
+    border-color: var(--borde);
+    background-color: var(--fondo-secundario);
+    color: var(--gris);
+    opacity: 0.6;
+}
+
+.input-group .btn {
+    border-color: var(--borde);
+}
+
+.vista-previa {
+    max-width: 100%;
+    max-height: 220px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    object-fit: cover;
+}
+
+.formulario-contenedor .invalid-feedback {
+    font-size: 0.9rem;
+}
+
+.ck.ck-editor__editable_inline {
+    min-height: 280px;
+    color: #111318;
+}
+
+.ck.ck-editor__editable_inline p {
+    color: inherit;
+}
+
+.articulo-detalle {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.articulo-detalle .lead {
+    color: var(--gris);
+    font-size: 1.2rem;
+}
+
+.imagen-detalle {
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+}
+
+.contenido-enriquecido {
+    color: var(--blanco);
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.contenido-enriquecido p,
+.contenido-enriquecido li {
+    color: var(--blanco);
+}
+
+.contenido-enriquecido h2,
+.contenido-enriquecido h3,
+.contenido-enriquecido h4 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.contenido-enriquecido blockquote {
+    margin: 1.25rem 0;
+    padding: 0.75rem 1.25rem;
+    border-left: 4px solid var(--rojo);
+    background-color: var(--fondo-secundario);
+    color: var(--gris);
+}
+
+.contenido-enriquecido figure.table {
+    overflow-x: auto;
+}
+
+.contenido-enriquecido table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+}
+
+.contenido-enriquecido th,
+.contenido-enriquecido td {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--borde);
+}
+
+.contenido-enriquecido th {
+    background-color: var(--tarjeta);
+}
+
+@media (max-width: 575.98px) {
+    .table-responsive {
+        padding: 0.25rem 0.5rem;
+    }
+
+    .tarjeta-estadistica .cifra {
+        font-size: 2.4rem;
+    }
+}
